@@ -15,13 +15,15 @@ export interface ReelData {
  * Hardened logic for all devices and link types (Reels, Posts, IGTV).
  */
 export async function getReelData(url: string): Promise<ReelData | null> {
-    // Hardcoded key as per user's "undo" request to maintain stability
-    const apiKey = process.env.RAPIDAPI_KEY || 'f3b88ec52amsh56ba92c2310c31ep11c7fbjsn5be8006fc803';
+    // Key comes from the RAPIDAPI_KEY environment variable (set it in
+    // Vercel > Project > Settings > Environment Variables). Never hardcode
+    // it here: this repo is public and a committed key gets stolen.
+    const apiKey = process.env.RAPIDAPI_KEY;
 
     if (!apiKey) {
         console.error("❌ API Key Missing");
         return {
-            title: "System Error: API Configuration Missing",
+            title: "Downloader is temporarily unavailable. Please try again in a little while.",
             thumbnail: "",
             videoUrl: "ERROR_OCCURRED",
             author: "Admin",
@@ -57,7 +59,6 @@ export async function getReelData(url: string): Promise<ReelData | null> {
         cleanUrl = cleanUrl.replace("instagram.com", "www.instagram.com");
     }
 
-    console.log("🚀 UNIVERSAL URL:", cleanUrl);
 
     const providers = [
         {
@@ -84,7 +85,6 @@ export async function getReelData(url: string): Promise<ReelData | null> {
 
     for (const provider of providers) {
         try {
-            console.log(`� Fetching from: ${provider.host}`);
 
             const res = await axios.get(provider.api, {
                 params: provider.params,

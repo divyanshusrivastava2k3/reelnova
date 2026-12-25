@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
         description: 'Download Instagram Reels in HD instantly.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#000000',
-        theme_color: '#00f3ff',
+        background_color: '#FAF6EF',
+        theme_color: '#171512',
         icons: [
             {
                 src: '/icon.png',

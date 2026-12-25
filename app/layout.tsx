@@ -1,29 +1,36 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const fraunces = Fraunces({
+    subsets: ["latin"],
+    display: "swap",
+    variable: "--font-display",
+    axes: ["opsz", "SOFT", "WONK"],
+});
+
+// The live site is served on www (reelnova.in redirects to www), so every
+// canonical / Open Graph / sitemap URL must use www too. Pointing Google at
+// a redirecting non-www URL was splitting the site's signals.
+const SITE_URL = "https://www.reelnova.in";
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://reelnova.in"),
-    title: "Instagram Reel Downloader - Fast, Free & HD | ReelNova.in",
-    description: "Best Instagram Reel Downloader for 2025. Save IG reels in HD 4K, no watermark. Free, fast and easy tool to download instagram videos, reels and photos instantly.",
-    keywords: [
-        "instagram reel downloader",
-        "download instagram reels",
-        "save ig reels",
-        "instagram video downloader",
-        "insta reel saver",
-        "download reels without watermark",
-        "best ig downloader 2025",
-        "ReelNova",
-        "save-from-instagram",
-        "story saver",
-        "instagram photo download",
-        "reelnova.in"
-    ],
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: "Instagram Reel Downloader - Download Reels in HD Free | ReelNova",
+        template: "%s | ReelNova",
+    },
+    description:
+        "Download public Instagram Reels in HD free with ReelNova. Paste the Reel link, preview and save the video without a watermark, app or login. Works on Android, iPhone and PC.",
     authors: [{ name: "SPD" }],
-    robots: "index, follow",
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
     icons: {
         icon: [
             { url: "/favicon.ico", sizes: "any" },
@@ -31,75 +38,39 @@ export const metadata: Metadata = {
             { url: "/favicon.svg", type: "image/svg+xml" },
         ],
         shortcut: ["/favicon.ico"],
-        apple: [
-            { url: "/icon.png", type: "image/png", sizes: "180x180" },
-        ],
+        apple: [{ url: "/icon.png", type: "image/png", sizes: "180x180" }],
     },
     openGraph: {
-        title: "Instagram Reel Downloader - Download Reels in HD | ReelNova.in",
-        description: "The fastest way to save Instagram Reels without watermark. Free & Secured.",
-        url: "https://reelnova.in",
+        title: "Instagram Reel Downloader - Download Reels in HD Free | ReelNova",
+        description:
+            "Paste a public Instagram Reel link and save the video in HD. Free, no watermark added, no app and no login.",
+        url: SITE_URL,
         siteName: "ReelNova",
-        images: [
-            {
-                url: "/logo.svg",
-                width: 512,
-                height: 512,
-                alt: "ReelNova Logo",
-            },
-        ],
+        locale: "en_IN",
+        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ReelNova - Instagram Reel Downloader" }],
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Download Instagram Reels - Fast & Free | ReelNova",
-        description: "Save Instagram Reels in HD instantly. No app required.",
-        images: ["/logo.svg"],
-    }
-};
-
-// JSON-LD Structured Data for Google
-const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ReelNova Instagram Downloader",
-    "operatingSystem": "WINDOWS, Android, iOS, MacOS",
-    "applicationCategory": "UtilitiesApplication",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+        title: "Instagram Reel Downloader - Download Reels in HD Free | ReelNova",
+        description: "Save public Instagram Reels in HD from your browser. No app, no login.",
+        images: ["/og-image.png"],
     },
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "8521"
-    }
 };
 
-import { Analytics } from "@vercel/analytics/react";
-
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en">
-            <body className={inter.className}>
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-                />
-                <script
-                    src="https://pl28651930.effectivegatecpm.com/c9/57/3f/c9573fbac4860f1b251eae62942f2eed.js"
-                    async
-                />
+            <body className={`${inter.variable} ${fraunces.variable} font-sans bg-paper text-ink antialiased`}>
                 {children}
                 <Analytics />
+                {/* Ad script loads after the page is idle instead of competing
+                    with the downloader on first paint. */}
+                <Script
+                    src="https://pl28651930.effectivegatecpm.com/c9/57/3f/c9573fbac4860f1b251eae62942f2eed.js"
+                    strategy="lazyOnload"
+                />
             </body>
         </html>
     );
 }
-
-// redeploy trigger: canonical-url-fix-production-v1

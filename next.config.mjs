@@ -14,7 +14,6 @@ const nextConfig = {
         unoptimized: true, // Required for static export if used, but beneficial for some deployments to save costs
     },
     compress: true,
-    powershell: true, // Just valid JS, no effect on next config but keeps syntax valid
 };
 
 export default nextConfig;

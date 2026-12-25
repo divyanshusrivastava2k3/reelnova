@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { trackPageView } from '@/lib/stats';
+import { isValidAdminSession } from '@/lib/admin-session';
 
 // Simple hash function for Edge runtime (using built-in Web Crypto API)
 async function hashString(str: string): Promise<string> {
@@ -23,7 +24,7 @@ export async function middleware(request: NextRequest) {
         // Check for admin session cookie
         const adminSession = request.cookies.get('admin_session');
 
-        if (!adminSession) {
+        if (!(await isValidAdminSession(adminSession?.value))) {
             // Redirect to login if not authenticated
             return NextResponse.redirect(new URL('/admin/login', request.url));
         }

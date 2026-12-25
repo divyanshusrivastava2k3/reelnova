@@ -29,3 +29,12 @@ pnpm-debug.log*
 
 # vercel
 .vercel
+
+# build/debug logs
+*.log
+build_*.txt
+*_log.txt
+*_results*.txt
+tmp_output.css
+tsconfig.tsbuildinfo
+.env

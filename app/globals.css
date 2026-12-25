@@ -3,66 +3,57 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 0, 0, 0;
+  --paper: #faf6ef;
+  --ink: #171512;
+  --accent: #d9481c;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: black;
-  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
   overflow-x: hidden;
   max-width: 100vw;
 }
 
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 @layer utilities {
-  .glass {
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    background-color: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Flat paper card with a hard offset shadow: printed-poster feel,
+     deliberately unlike glassmorphism/neon "AI" templates. */
+  .card-paper {
+    background: #fffdf8;
+    border: 1.5px solid var(--ink);
+    box-shadow: 6px 6px 0 0 var(--ink);
   }
-
-  .glass-card {
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .card-soft {
+    background: #fffdf8;
+    border: 1px solid #e0d8c8;
   }
-
-  .text-gradient {
-    background-image: linear-gradient(135deg, #00f3ff, #bc13fe, #ff0080);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 8px rgba(188, 19, 254, 0.4));
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
   }
-
-  .neon-border {
-    border: 1px solid rgba(0, 243, 255, 0.3);
-    box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+  details.faq summary {
+    list-style: none;
+    cursor: pointer;
   }
-
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
+  details.faq summary::-webkit-details-marker {
+    display: none;
   }
-
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-15px);
-    }
+  details.faq .faq-plus {
+    transition: transform 0.2s ease;
   }
-
-  .animate-float {
-    animation: float 5s ease-in-out infinite;
+  details.faq[open ] .faq-plus {
+    transform: rotate(45deg);
   }
 }

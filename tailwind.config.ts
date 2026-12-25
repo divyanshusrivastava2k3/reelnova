@@ -8,7 +8,17 @@ const config: Config = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                display: ["var(--font-display)", "Georgia", "serif"],
+                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+            },
             colors: {
+                paper: "#FAF6EF",
+                sand: "#F1EADF",
+                ink: "#171512",
+                accent: "#D9481C",
+                muted: "#6B655C",
+                line: "#E0D8C8",
                 background: "var(--background)",
                 foreground: "var(--foreground)",
                 neon: {

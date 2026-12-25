@@ -1,67 +1,47 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ShieldCheck, Zap, Video, Smartphone } from "lucide-react";
 
 const features = [
     {
-        icon: <Video className="w-8 h-8 text-neon-blue" />,
-        title: "HD 4K Quality",
-        description: "Download reels in original quality. We don't compress your videos. Experience crystal clear playback."
+        icon: Video,
+        title: "HD, as posted",
+        description:
+            "You get the quality Instagram serves for that Reel, and ReelNova adds no watermark or logo of its own.",
     },
     {
-        icon: <Zap className="w-8 h-8 text-neon-purple" />,
-        title: "Lightning Fast",
-        description: "Our advanced servers process your request in milliseconds. No waiting queues, just instant downloads."
+        icon: Zap,
+        title: "Preview in seconds",
+        description:
+            "Paste the link, see the video preview, then save. No queue, no account, no app to install.",
     },
     {
-        icon: <ShieldCheck className="w-8 h-8 text-neon-pink" />,
-        title: "100% Secure & Privacy",
-        description: "We don't store your history or personal data. Your privacy is our top priority. Completely anonymous."
+        icon: ShieldCheck,
+        title: "No login, ever",
+        description:
+            "We never ask for your Instagram password. Only public Reel links work here.",
     },
     {
-        icon: <Smartphone className="w-8 h-8 text-green-400" />,
-        title: "Device Independent",
-        description: "Works perfectly on iPhone, Android, PC, and Mac. No app installation required."
-    }
+        icon: Smartphone,
+        title: "Every device",
+        description:
+            "Runs in the browser on Android, iPhone, Windows and Mac. On iPhone, saves land in Files first.",
+    },
 ];
 
 export default function Features() {
     return (
-        <section className="py-20 relative z-10 px-6">
-            <div className="max-w-7xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6">Why Choose <span className="text-gradient">ReelNova?</span></h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto">The ultimate tool tailored for content creators and social media enthusiasts.</p>
-                </motion.div>
-
-                <div className="bento-grid">
-                    {features.map((feature, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1 }}
-                            className={`glass-card p-8 rounded-[2rem] hover:neon-border transition-all duration-500 group relative overflow-hidden ${index === 0 || index === 3 ? "md:col-span-2" : ""
-                                }`}
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
-                            <div className="relative z-10 flex flex-col h-full">
-                                <div className="bg-white/5 p-4 rounded-2xl w-fit mb-6 group-hover:scale-110 transition-transform duration-300">
-                                    {feature.icon}
-                                </div>
-                                <h3 className="text-2xl font-black mb-4 text-white group-hover:text-neon-blue transition-colors">{feature.title}</h3>
-                                <p className="text-gray-400 leading-relaxed text-base font-medium">{feature.description}</p>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
+        <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
+            <p className="eyebrow text-accent">Why ReelNova</p>
+            <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight mt-4 max-w-2xl">
+                A small tool that does <em className="italic">one thing</em> properly.
+            </h2>
+            <div className="grid sm:grid-cols-2 mt-12 border-t border-l border-line">
+                {features.map((feature) => (
+                    <div key={feature.title} className="border-b border-r border-line p-8 bg-[#FFFDF8]/60">
+                        <feature.icon className="w-6 h-6 text-accent" strokeWidth={1.8} />
+                        <h3 className="font-display text-2xl font-semibold mt-5">{feature.title}</h3>
+                        <p className="text-muted leading-relaxed mt-2">{feature.description}</p>
+                    </div>
+                ))}
             </div>
         </section>
     );
